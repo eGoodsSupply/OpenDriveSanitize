@@ -1,0 +1,774 @@
+{
+  "base": {
+    "medium": "SSD",
+    "technique": "SCSI-CE",
+    "required": "Purge",
+    "ceiling": "Purge",
+    "execution": "SUCCEEDED",
+    "mode": "SAMPLE",
+    "required_mode": "SAMPLE",
+    "authority": true,
+    "policy": true,
+    "identity": true,
+    "integrity": true,
+    "coverage": true,
+    "verified": true,
+    "anomalies_resolved": true,
+    "accepted": true,
+    "mode_allowed": true,
+    "profile_qualified": true,
+    "fresh_terminal": true,
+    "readback": true,
+    "ce": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "signed": false,
+    "archived": false
+  },
+  "cases": [
+    {
+      "id": "history-unknown",
+      "patch": {
+        "ce": [
+          null,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "qualified",
+      "patch": {},
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "signed",
+      "patch": {
+        "signed": true
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "SIGNED",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "delivered",
+      "patch": {
+        "signed": true,
+        "archived": true
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "SIGNED",
+        "archive": "ARCHIVED"
+      }
+    },
+    {
+      "id": "authority-unknown",
+      "patch": {
+        "authority": null
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "authority-rejected",
+      "patch": {
+        "authority": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "policy-unknown",
+      "patch": {
+        "policy": null
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "policy-rejected",
+      "patch": {
+        "policy": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "identity-unknown",
+      "patch": {
+        "identity": null
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "identity-rejected",
+      "patch": {
+        "identity": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "integrity-unknown",
+      "patch": {
+        "integrity": null
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "integrity-rejected",
+      "patch": {
+        "integrity": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "coverage-unknown",
+      "patch": {
+        "coverage": null
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "coverage-rejected",
+      "patch": {
+        "coverage": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "verified-unknown",
+      "patch": {
+        "verified": null
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "verified-rejected",
+      "patch": {
+        "verified": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "anomalies_resolved-unknown",
+      "patch": {
+        "anomalies_resolved": null
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "anomalies_resolved-rejected",
+      "patch": {
+        "anomalies_resolved": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "accepted-unknown",
+      "patch": {
+        "accepted": null
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "accepted-rejected",
+      "patch": {
+        "accepted": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "mode_allowed-unknown",
+      "patch": {
+        "mode_allowed": null
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "mode_allowed-rejected",
+      "patch": {
+        "mode_allowed": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "readback-unknown",
+      "patch": {
+        "readback": null
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "readback-rejected",
+      "patch": {
+        "readback": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "CE1",
+      "patch": {
+        "ce": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "CE2",
+      "patch": {
+        "ce": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "CE3",
+      "patch": {
+        "ce": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "CE4",
+      "patch": {
+        "ce": [
+          true,
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "CE5",
+      "patch": {
+        "ce": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "ATA-CE",
+      "patch": {
+        "technique": "ATA-CE",
+        "medium": "SSD"
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "NVME-CE",
+      "patch": {
+        "technique": "NVME-CE",
+        "medium": "SSD"
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "NVME-BE",
+      "patch": {
+        "technique": "NVME-BE",
+        "medium": "SSD"
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "SCSI-BE",
+      "patch": {
+        "technique": "SCSI-BE",
+        "medium": "SSD"
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "ATA-BE",
+      "patch": {
+        "technique": "ATA-BE",
+        "medium": "SSD"
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "ATA-OW",
+      "patch": {
+        "technique": "ATA-OW",
+        "medium": "HDD"
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "SCSI-OW",
+      "patch": {
+        "technique": "SCSI-OW",
+        "medium": "HDD"
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "HOST-ZERO",
+      "patch": {
+        "technique": "HOST-ZERO"
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "HOST-ZERO-clear",
+      "patch": {
+        "technique": "HOST-ZERO",
+        "required": "Clear",
+        "ceiling": "Clear"
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Clear",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "WRITE-SAME-ZERO",
+      "patch": {
+        "technique": "WRITE-SAME-ZERO"
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "WRITE-SAME-ZERO-clear",
+      "patch": {
+        "technique": "WRITE-SAME-ZERO",
+        "required": "Clear",
+        "ceiling": "Clear"
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Clear",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "vendor-limit",
+      "patch": {
+        "medium": "HDD",
+        "technique": "SCSI-OW",
+        "ceiling": "Clear"
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "stale",
+      "patch": {
+        "fresh_terminal": false
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "unknown-profile",
+      "patch": {
+        "profile_qualified": false
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "insufficient",
+      "patch": {
+        "required_mode": "FULL"
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "power-loss",
+      "patch": {
+        "execution": "UNKNOWN"
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "stop-request",
+      "patch": {
+        "execution": "RUNNING"
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "stop",
+      "patch": {
+        "execution": "STOPPED"
+      },
+      "expected": {
+        "decision": "STOPPED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "conflict",
+      "patch": {
+        "execution": "STOPPED",
+        "identity": false
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "unsupported",
+      "patch": {
+        "technique": "SCSI-BE",
+        "medium": "HDD"
+      },
+      "expected": {
+        "decision": "UNSUPPORTED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "invalid",
+      "patch": {
+        "identity": 1
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "status",
+      "patch": {
+        "mode": "STATUS",
+        "required_mode": "STATUS",
+        "readback": null
+      },
+      "expected": {
+        "decision": "PASSED",
+        "assessed_method": "Purge",
+        "certificate": "PENDING_SIGNATURE",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "incomplete-ce",
+      "patch": {
+        "ce": [
+          true
+        ]
+      },
+      "expected": {
+        "decision": "INCONCLUSIVE",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    },
+    {
+      "id": "rejected-signature-ignored",
+      "patch": {
+        "accepted": false,
+        "signed": true
+      },
+      "expected": {
+        "decision": "FAILED",
+        "assessed_method": null,
+        "certificate": "WITHHELD",
+        "archive": "PENDING_ARCHIVE"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "strata",
+      "args": [
+        100,
+        4,
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        [
+          25,
+          30
+        ]
+      ],
+      "expected": [
+        0,
+        19,
+        25,
+        30,
+        56,
+        90,
+        99
+      ]
+    },
+    {
+      "id": "small",
+      "args": [
+        3,
+        8,
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        []
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "invalid-bound",
+      "args": [
+        3,
+        1,
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        [
+          3
+        ]
+      ],
+      "expected": null
+    }
+  ]
+}
