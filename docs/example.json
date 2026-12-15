@@ -1,0 +1,45 @@
+{
+  "id": "ODS-synthetic-01",
+  "case_id": "SYNTHETIC-CASE-A",
+  "attempt_id": "SYNTHETIC-ATTEMPT-1",
+  "version": "1.0.0-draft.1",
+  "input": {
+    "medium": "SSD",
+    "technique": "SCSI-CE",
+    "required": "Purge",
+    "ceiling": "Purge",
+    "execution": "SUCCEEDED",
+    "mode": "SAMPLE",
+    "required_mode": "SAMPLE",
+    "authority": true,
+    "policy": true,
+    "identity": true,
+    "integrity": true,
+    "coverage": true,
+    "verified": true,
+    "anomalies_resolved": true,
+    "accepted": true,
+    "mode_allowed": true,
+    "profile_qualified": true,
+    "fresh_terminal": true,
+    "readback": true,
+    "ce": [
+      null,
+      true,
+      true,
+      true,
+      true
+    ],
+    "signed": false,
+    "archived": false
+  },
+  "expected": {
+    "decision": "INCONCLUSIVE",
+    "assessed_method": null,
+    "certificate": "WITHHELD",
+    "archive": "PENDING_ARCHIVE"
+  },
+  "reasons": [
+    "CE1_HISTORY_UNKNOWN"
+  ]
+}
